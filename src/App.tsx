@@ -77,12 +77,17 @@ const App: React.FC = () => {
   const handleDeleteBook = (book: Book) => {
     const confirmed = window.confirm(`确定要删除《${book.title}》吗？`);
     
-    if (confirmed === true) {
-      const updatedBooks = storage.deleteBook(book.id);
-      setBooks(updatedBooks);
+    if (confirmed) {
+      setBooks((prevBooks) => {
+        const updatedBooks = prevBooks.filter((b) => b.id !== book.id);
+        storage.saveBooks(updatedBooks);
+        return updatedBooks;
+      });
+      
       if (editingBook?.id === book.id) {
         setEditingBook(null);
       }
+      
       showToast('图书已删除！', 'success');
     }
   };
