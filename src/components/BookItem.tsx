@@ -4,7 +4,7 @@ import { Book, ReadingStatus } from '../types';
 interface BookItemProps {
   book: Book;
   onEdit: (book: Book) => void;
-  onDelete: (id: string) => void;
+  onDelete: (book: Book) => void;
 }
 
 const statusLabels: Record<ReadingStatus, string> = {
@@ -20,10 +20,8 @@ const statusBadgeClasses: Record<ReadingStatus, string> = {
 };
 
 const BookItem: React.FC<BookItemProps> = ({ book, onEdit, onDelete }) => {
-  const handleDelete = () => {
-    if (window.confirm(`确定要删除《${book.title}》吗？`)) {
-      onDelete(book.id);
-    }
+  const handleDeleteClick = () => {
+    onDelete(book);
   };
 
   const renderStars = (rating: number | null) => {
@@ -53,7 +51,7 @@ const BookItem: React.FC<BookItemProps> = ({ book, onEdit, onDelete }) => {
           </button>
           <button
             className="btn btn-danger"
-            onClick={handleDelete}
+            onClick={handleDeleteClick}
           >
             删除
           </button>

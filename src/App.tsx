@@ -74,13 +74,17 @@ const App: React.FC = () => {
     showToast('图书信息已更新！', 'success');
   };
 
-  const handleDeleteBook = (id: string) => {
-    const updatedBooks = storage.deleteBook(id);
-    setBooks(updatedBooks);
-    if (editingBook?.id === id) {
-      setEditingBook(null);
+  const handleDeleteBook = (book: Book) => {
+    const confirmed = window.confirm(`确定要删除《${book.title}》吗？`);
+    
+    if (confirmed === true) {
+      const updatedBooks = storage.deleteBook(book.id);
+      setBooks(updatedBooks);
+      if (editingBook?.id === book.id) {
+        setEditingBook(null);
+      }
+      showToast('图书已删除！', 'success');
     }
-    showToast('图书已删除！', 'success');
   };
 
   const handleStartEdit = (book: Book) => {
